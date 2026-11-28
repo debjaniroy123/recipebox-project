@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
+from django.contrib.messages import constants as messages
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -139,5 +141,11 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # where LoginRequiredMixin sends people who are not logged in.
 # there is no login page of my own yet (that comes in Unit 06), so for now I use the admin login
 LOGIN_URL = '/admin/login/'
+
+# Bootstrap calls the red alert "danger", Django calls it "error".
+# this makes messages.error() use the Bootstrap name, so the alert is red
+MESSAGE_TAGS = {
+    messages.ERROR: 'danger',
+}
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

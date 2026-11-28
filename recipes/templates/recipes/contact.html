@@ -3,47 +3,55 @@
 {% block title %}Contact us - Recipe Box{% endblock %}
 
 {% block content %}
-<h1>Contact us</h1>
-<p>Send us a message about a recipe or the website.</p>
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1>Contact us</h1>
+        <p>Send us a message about a recipe or the website.</p>
 
-<form method="post" novalidate>
-    {% csrf_token %}
+        <form method="post" class="card card-body" novalidate>
+            {% csrf_token %}
 
-    {# errors that don't belong to one field #}
-    {{ form.non_field_errors }}
+            {# errors that don't belong to one field #}
+            {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endfor %}
 
-    {# every field is written out one by one, so I can see how a form is put together #}
-    <p>
-        {{ form.name.label_tag }}<br>
-        {{ form.name }}
-        {{ form.name.errors }}
-    </p>
+            {# every field is still written out one by one, now with Bootstrap classes around it #}
+            <div class="mb-3">
+                {{ form.name.label_tag }}
+                {{ form.name }}
+                {% for error in form.name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
 
-    <p>
-        {{ form.email.label_tag }}<br>
-        {{ form.email }}<br>
-        <small>{{ form.email.help_text }}</small>
-        {{ form.email.errors }}
-    </p>
+            <div class="mb-3">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                <div class="form-text">{{ form.email.help_text }}</div>
+                {% for error in form.email.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
 
-    <p>
-        {{ form.subject.label_tag }}<br>
-        {{ form.subject }}
-        {{ form.subject.errors }}
-    </p>
+            <div class="mb-3">
+                {{ form.subject.label_tag }}
+                {{ form.subject }}
+                {% for error in form.subject.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
 
-    <p>
-        {{ form.message.label_tag }}<br>
-        {{ form.message }}<br>
-        <small>{{ form.message.help_text }}</small>
-        {{ form.message.errors }}
-    </p>
+            <div class="mb-3">
+                {{ form.message.label_tag }}
+                {{ form.message }}
+                <div class="form-text">{{ form.message.help_text }}</div>
+                {% for error in form.message.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
 
-    <p>
-        {{ form.wants_reply }} {{ form.wants_reply.label_tag }}
-        {{ form.wants_reply.errors }}
-    </p>
+            <div class="form-check mb-3">
+                {{ form.wants_reply }}
+                {{ form.wants_reply.label_tag }}
+            </div>
 
-    <button type="submit">Send message</button>
-</form>
+            <div>
+                <button type="submit" class="btn btn-spice">Send message</button>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}

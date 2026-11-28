@@ -3,38 +3,54 @@
 {% block title %}{{ recipe.title|title }} - Recipe Box{% endblock %}
 
 {% block content %}
-<h1>{{ recipe.title|title }}</h1>
-<p>Cook: {{ recipe.cook|upper }}</p>
-<p>Category: <a href="{% url 'recipes:category_detail' recipe.category.id %}">{{ recipe.category.name }}</a></p>
-<p>Published: {{ recipe.published_date|date:"F j, Y" }}</p>
-<p>Time: {{ recipe.prep_minutes }} minutes</p>
-<p>Cost: Tk {{ recipe.cost|floatformat:2 }}</p>
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title">{{ recipe.title|title }}</h1>
+        <p class="lead">by {{ recipe.cook|upper }}</p>
 
-{% if recipe.is_vegetarian %}
-    <p>This recipe is vegetarian.</p>
-{% else %}
-    <p>This recipe has meat or fish.</p>
-{% endif %}
+        {% if recipe.is_vegetarian %}
+            <p><span class="badge text-bg-success">Vegetarian</span></p>
+        {% else %}
+            <p><span class="badge text-bg-warning">Has meat or fish</span></p>
+        {% endif %}
 
-<p>{{ recipe.description|default:"No description yet."|linebreaksbr }}</p>
+        <dl class="row">
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9"><a href="{% url 'recipes:category_detail' recipe.category.id %}">{{ recipe.category.name }}</a></dd>
+            <dt class="col-sm-3">Published</dt>
+            <dd class="col-sm-9">{{ recipe.published_date|date:"F j, Y" }}</dd>
+            <dt class="col-sm-3">Time</dt>
+            <dd class="col-sm-9">{{ recipe.prep_minutes }} minutes</dd>
+            <dt class="col-sm-3">Cost</dt>
+            <dd class="col-sm-9">Tk {{ recipe.cost|floatformat:2 }}</dd>
+        </dl>
 
-<h3>Ingredients</h3>
-<p>{{ recipe.ingredients|linebreaksbr }}</p>
+        <p>{{ recipe.description|default:"No description yet."|linebreaksbr }}</p>
 
-<h3>How to make it</h3>
-<p>{{ recipe.instructions|linebreaksbr }}</p>
+        <div class="row">
+            <div class="col-md-5">
+                <h4>Ingredients</h4>
+                <p>{{ recipe.ingredients|linebreaksbr }}</p>
+            </div>
+            <div class="col-md-7">
+                <h4>How to make it</h4>
+                <p>{{ recipe.instructions|linebreaksbr }}</p>
+            </div>
+        </div>
 
-<p><small>Added on {{ recipe.added_on|date:"j M Y, g:i a" }}</small></p>
+        <p class="text-muted small">Added on {{ recipe.added_on|date:"j M Y, g:i a" }}</p>
 
-{# only logged in users see the edit and delete links #}
-{% if user.is_authenticated %}
-    <p>
-        <a href="{% url 'recipes:recipe_edit' recipe.id %}">Edit this recipe</a> |
-        <a href="{% url 'recipes:recipe_quick_edit' recipe.id %}">Quick edit</a> |
-        <a href="{% url 'recipes:recipe_delete' recipe.id %}">Delete this recipe</a>
-    </p>
-{% endif %}
+        {# only logged in users see the edit and delete buttons #}
+        {% if user.is_authenticated %}
+            <a href="{% url 'recipes:recipe_edit' recipe.id %}" class="btn btn-outline-primary btn-sm">Edit this recipe</a>
+            <a href="{% url 'recipes:recipe_quick_edit' recipe.id %}" class="btn btn-outline-secondary btn-sm">Quick edit</a>
+            <a href="{% url 'recipes:recipe_delete' recipe.id %}" class="btn btn-outline-danger btn-sm">Delete this recipe</a>
+        {% endif %}
+    </div>
+</div>
 
-<p><a href="{% url 'recipes:recipe_json' recipe.id %}">See this recipe as JSON</a></p>
-<p><a href="{% url 'recipes:recipe_list' %}">Back to all recipes</a></p>
+<p class="mt-3">
+    <a href="{% url 'recipes:recipe_json' recipe.id %}">See this recipe as JSON</a> |
+    <a href="{% url 'recipes:recipe_list' %}">Back to all recipes</a>
+</p>
 {% endblock %}

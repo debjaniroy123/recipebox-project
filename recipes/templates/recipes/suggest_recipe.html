@@ -4,9 +4,14 @@
 
 {% block content %}
 <h1>Suggest a recipe</h1>
-<form method="post">
+<p>Is there a dish you want us to add? Tell us its name.</p>
+<form method="post" class="row g-2">
     {% csrf_token %}
-    <input type="text" name="title" placeholder="Name of the dish">
-    <button type="submit">Send</button>
+    <div class="col-sm-8 col-md-6">
+        <input type="text" name="title" class="form-control" placeholder="Name of the dish">
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-spice">Send</button>
+    </div>
 </form>
 {% endblock %}

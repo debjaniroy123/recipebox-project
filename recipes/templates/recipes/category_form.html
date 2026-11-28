@@ -3,17 +3,22 @@
 {% block title %}{{ page_title }} - Recipe Box{% endblock %}
 
 {% block content %}
-<h1>{{ page_title }}</h1>
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <h1>{{ page_title }}</h1>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save</button>
-</form>
-
-{% if category %}
-    <p><a href="{% url 'recipes:category_detail' category.id %}">Cancel</a></p>
-{% else %}
-    <p><a href="{% url 'recipes:category_list' %}">Cancel</a></p>
-{% endif %}
+        <form method="post" class="card card-body" novalidate>
+            {% csrf_token %}
+            {% include "form_fields.html" %}
+            <div>
+                <button type="submit" class="btn btn-spice">Save</button>
+                {% if category %}
+                    <a href="{% url 'recipes:category_detail' category.id %}" class="btn btn-link">Cancel</a>
+                {% else %}
+                    <a href="{% url 'recipes:category_list' %}" class="btn btn-link">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}

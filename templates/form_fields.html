@@ -1,0 +1,37 @@
+{% comment %}
+    Shows all the fields of a form with Bootstrap styles.
+    Use it inside a <form> with: {% include "form_fields.html" %}
+    It uses the variable called "form" from the page.
+{% endcomment %}
+
+{% if form.errors %}
+    <div class="alert alert-danger">Please fix the errors below.</div>
+{% endif %}
+
+{% for error in form.non_field_errors %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endfor %}
+
+{% for field in form %}
+    {% if field.widget_type == "checkbox" %}
+        {# checkboxes look different in Bootstrap: the box comes first, then the label #}
+        <div class="form-check mb-3">
+            {{ field }}
+            <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="mb-3">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+                <div class="form-text">{{ field.help_text }}</div>
+            {% endif %}
+            {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endfor %}

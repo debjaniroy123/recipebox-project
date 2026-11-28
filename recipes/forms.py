@@ -6,6 +6,19 @@ from .models import Recipe, Category
 from .fields import MinutesField
 from .widgets import DatePickerInput
 
+def add_bootstrap_classes(form):
+    # Bootstrap needs a css class on every input to style it.
+    # instead of writing attrs for every single field, this loop does it for the whole form
+    for field in form.fields.values():
+        widget = field.widget
+        if isinstance(widget, forms.CheckboxInput):
+            widget.attrs["class"] = "form-check-input"
+        elif isinstance(widget, forms.Select):
+            widget.attrs["class"] = "form-select"
+        else:
+            widget.attrs["class"] = "form-control"
+
+
 # the choices for the subject drop-down: (value saved, text shown)
 SUBJECT_CHOICES = [
     ("Question about a recipe", "A question about a recipe"),
@@ -54,6 +67,7 @@ class ContactForm(forms.Form):
         self.fields["email"].widget.attrs["placeholder"] = "you@example.com"
         # and the subject that is picked when the page opens
         self.fields["subject"].initial = "Question about a recipe"
+        add_bootstrap_classes(self)
 
     def clean_message(self):
         # Django runs clean_<field name>() by itself, after the normal checks
@@ -97,6 +111,10 @@ class RecipeForm(forms.ModelForm):
             "published_date": DatePickerInput(min_date="2000-01-01", max_date="today"),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        add_bootstrap_classes(self)
+
     def clean_published_date(self):
         # the max option only stops the calendar, someone could still type a date by hand,
         # so check it here as well
@@ -110,6 +128,13 @@ class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
         fields = ["name", "description"]
+        widgets = {
+            "description": forms.Textarea(attrs={"rows": 3}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        add_bootstrap_classes(self)
 
 
 class RecipeQuickEditForm(forms.ModelForm):
@@ -124,3 +149,7 @@ class RecipeQuickEditForm(forms.ModelForm):
         widgets = {
             "cost": forms.NumberInput(attrs={"min": 0, "step": "0.01"}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        add_bootstrap_classes(self)

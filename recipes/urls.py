@@ -22,7 +22,6 @@ urlpatterns = [
     path("recipes/<int:recipe_id>/json/", views.recipe_json, name="recipe_json"),
     path("stats/", views.recipe_stats, name="recipe_stats"),
     path("contact/", views.contact, name="contact"),
-    path("contact/thanks/", views.contact_thanks, name="contact_thanks"),
     path("categories/", views.category_list, name="category_list"),
     path("categories/add/", views.category_add, name="category_add"),
     path("categories/<int:category_id>/", views.category_detail, name="category_detail"),

@@ -1,63 +1,43 @@
-/* simple styles for the whole site */
+/* my own styles. Bootstrap does most of the work,
+   this file only changes the colours and a few small things */
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 16px;
     background-color: #fdfaf4;
-    color: #333333;
-    line-height: 1.5;
 }
 
-header {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-top: 12px;
+/* the orange top bar */
+.bg-spice {
+    background-color: #b5541c;
 }
 
-header img {
-    width: 40px;
-    height: 40px;
-}
-
-header h2 {
-    margin: 0;
-    color: #b5541c;
-}
-
-header hr {
-    width: 100%;
-}
-
-nav {
-    width: 100%;
-}
-
-nav a {
-    color: #b5541c;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover {
-    text-decoration: underline;
+.navbar-brand img {
+    width: 32px;
+    height: 32px;
 }
 
 h1 {
     color: #6b2d0c;
 }
 
-ul li {
-    margin-bottom: 8px;
+/* the cards on the recipe list grow a little when the mouse is over them */
+.recipe-card {
+    transition: transform 0.2s;
 }
 
-footer {
-    color: #777777;
-    font-size: 14px;
-    margin-top: 40px;
+.recipe-card:hover {
+    transform: translateY(-3px);
+}
+
+.btn-spice {
+    background-color: #b5541c;
+    border-color: #b5541c;
+    color: #ffffff;
+}
+
+.btn-spice:hover {
+    background-color: #8f3f12;
+    border-color: #8f3f12;
+    color: #ffffff;
 }
 
 #today {

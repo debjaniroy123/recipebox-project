@@ -8,6 +8,8 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.contrib.messages.views import SuccessMessageMixin
 
 from .models import Recipe, Category, ContactMessage
 from .forms import ContactForm, RecipeForm, CategoryForm, RecipeQuickEditForm
@@ -80,28 +82,32 @@ class RecipeDetailView(DetailView):
 
 
 # LoginRequiredMixin has to be first. If nobody is logged in it sends them to LOGIN_URL.
-class RecipeCreateView(LoginRequiredMixin, PageTitleMixin, CreateView):
+class RecipeCreateView(LoginRequiredMixin, SuccessMessageMixin, PageTitleMixin, CreateView):
     model = Recipe
     # use my ModelForm from forms.py instead of a list of fields
     form_class = RecipeForm
     template_name = "recipes/recipe_form.html"
     page_title = "Add a recipe"
+    # SuccessMessageMixin shows this after saving. %(title)s is filled in with the recipe's title
+    success_message = "The recipe \"%(title)s\" was added."
     # after saving it goes to recipe.get_absolute_url()
 
 
-class RecipeUpdateView(LoginRequiredMixin, PageTitleMixin, UpdateView):
+class RecipeUpdateView(LoginRequiredMixin, SuccessMessageMixin, PageTitleMixin, UpdateView):
     model = Recipe
     form_class = RecipeForm
     template_name = "recipes/recipe_form.html"
     pk_url_kwarg = "recipe_id"
     page_title = "Edit recipe"
+    success_message = "The recipe \"%(title)s\" was saved."
 
 
-class RecipeDeleteView(LoginRequiredMixin, PageTitleMixin, DeleteView):
+class RecipeDeleteView(LoginRequiredMixin, SuccessMessageMixin, PageTitleMixin, DeleteView):
     model = Recipe
     template_name = "recipes/recipe_confirm_delete.html"
     pk_url_kwarg = "recipe_id"
     page_title = "Delete recipe"
+    success_message = "The recipe was deleted."
     # reverse_lazy, because urls.py isn't loaded yet when this class is read
     success_url = reverse_lazy("recipes:recipe_list")
 
@@ -219,6 +225,7 @@ def category_add(request):
         if form.is_valid():
             # a ModelForm can save itself, and gives back the new object
             category = form.save()
+            messages.success(request, "The category " + category.name + " was added.")
             return redirect("recipes:category_detail", category_id=category.id)
     else:
         form = CategoryForm()
@@ -238,6 +245,7 @@ def category_edit(request, category_id):
         form = CategoryForm(request.POST, instance=category)
         if form.is_valid():
             form.save()
+            messages.success(request, "The category was saved.")
             return redirect("recipes:category_detail", category_id=category.id)
     else:
         # the form starts filled in with the category's current values
@@ -259,6 +267,7 @@ def recipe_quick_edit(request, recipe_id):
         form = RecipeQuickEditForm(request.POST, instance=recipe)
         if form.is_valid():
             form.save()
+            messages.success(request, "The cost and the vegetarian tick were saved.")
             return redirect("recipes:recipe_detail", recipe_id=recipe.id)
     else:
         form = RecipeQuickEditForm(instance=recipe)
@@ -290,18 +299,17 @@ def contact(request):
                 subject=form.cleaned_data["subject"],
                 message=form.cleaned_data["message"],
             )
+            # a message that shows once on the next page, as a green Bootstrap alert
+            messages.success(request, "Thank you! Your message was sent.")
             # redirect after saving, so refreshing the page doesn't send it twice
-            return redirect("recipes:contact_thanks")
+            return redirect("recipes:contact")
         # if it's not valid, we fall through and show the form again with the errors
+        messages.error(request, "The message was not sent. Please fix the errors below.")
     else:
         # first visit (GET): an empty form
         form = ContactForm()
 
     return render(request, "recipes/contact.html", {"form": form})
-
-
-def contact_thanks(request):
-    return render(request, "recipes/contact_thanks.html")
 
 
 def old_recipe_list(request):

@@ -5,62 +5,88 @@
 {% block content %}
 <h1>Recipe stats</h1>
 
-<h3>Counting</h3>
-<ul>
-    <li>Recipes in total: {{ total }}</li>
-    <li>Vegetarian: {{ vegetarian_count }}</li>
-    <li>With meat or fish: {{ meat_count }}</li>
-</ul>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center"><div class="card-body">
+            <h2>{{ total }}</h2><p class="mb-0">Recipes in total: {{ total }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center"><div class="card-body">
+            <h2 class="text-success">{{ vegetarian_count }}</h2><p class="mb-0">Vegetarian: {{ vegetarian_count }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center"><div class="card-body">
+            <h2 class="text-warning">{{ meat_count }}</h2><p class="mb-0">With meat or fish: {{ meat_count }}</p>
+        </div></div>
+    </div>
+</div>
 
-<h3>Recipes in each category</h3>
-<ul>
-    {% for item in category_counts %}
-        <li>{{ item.name }}: {{ item.count }}</li>
-    {% empty %}
-        <li>No categories yet.</li>
-    {% endfor %}
-</ul>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h3>Recipes in each category</h3>
+        <table class="table table-sm table-striped bg-white">
+            <thead><tr><th>Category</th><th>Recipes</th></tr></thead>
+            <tbody>
+                {% for item in category_counts %}
+                    <tr><td>{{ item.name }}</td><td>{{ item.count }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="2">No categories yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-<h3>Most expensive recipes</h3>
-<ol>
-    {% for recipe in expensive_recipes %}
-        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>, Tk {{ recipe.cost|floatformat:2 }}</li>
-    {% empty %}
-        <li>No recipes yet.</li>
-    {% endfor %}
-</ol>
+        <h3>Most expensive recipes</h3>
+        <table class="table table-sm table-striped bg-white">
+            <thead><tr><th>Recipe</th><th>Cost</th></tr></thead>
+            <tbody>
+                {% for recipe in expensive_recipes %}
+                    <tr>
+                        <td><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a></td>
+                        <td>Tk {{ recipe.cost|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="2">No recipes yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-<h3>Oldest recipe</h3>
-{% if oldest_recipe %}
-    <p><a href="{% url 'recipes:recipe_detail' oldest_recipe.id %}">{{ oldest_recipe.title|title }}</a>, published in {{ oldest_recipe.published_date|date:"Y" }}</p>
-{% else %}
-    <p>No recipes yet.</p>
-{% endif %}
+        <h3>Oldest recipe</h3>
+        {% if oldest_recipe %}
+            <p><a href="{% url 'recipes:recipe_detail' oldest_recipe.id %}">{{ oldest_recipe.title|title }}</a>, published in {{ oldest_recipe.published_date|date:"Y" }}</p>
+        {% else %}
+            <p>No recipes yet.</p>
+        {% endif %}
+    </div>
 
-<h3>Quick recipes (30 minutes or less)</h3>
-<ul>
-    {% for recipe in quick_recipes %}
-        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>, {{ recipe.prep_minutes }} minutes</li>
-    {% empty %}
-        <li>No quick recipes.</li>
-    {% endfor %}
-</ul>
+    <div class="col-lg-6">
+        <h3>Quick recipes (30 minutes or less)</h3>
+        <ul class="list-group mb-4">
+            {% for recipe in quick_recipes %}
+                <li class="list-group-item"><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>, {{ recipe.prep_minutes }} minutes</li>
+            {% empty %}
+                <li class="list-group-item">No quick recipes.</li>
+            {% endfor %}
+        </ul>
 
-<h3>Slow recipes (1 hour or more)</h3>
-<ul>
-    {% for recipe in slow_recipes %}
-        <li>{{ recipe.title|title }}, {{ recipe.prep_minutes }} minutes</li>
-    {% empty %}
-        <li>No slow recipes.</li>
-    {% endfor %}
-</ul>
+        <h3>Slow recipes (1 hour or more)</h3>
+        <ul class="list-group mb-4">
+            {% for recipe in slow_recipes %}
+                <li class="list-group-item">{{ recipe.title|title }}, {{ recipe.prep_minutes }} minutes</li>
+            {% empty %}
+                <li class="list-group-item">No slow recipes.</li>
+            {% endfor %}
+        </ul>
 
-<h3>Recipes over 45 minutes (raw SQL)</h3>
-<ul>
-    {% for recipe in sql_recipes %}
-        <li>{{ recipe.title|title }}, {{ recipe.prep_minutes }} minutes</li>
-    {% empty %}
-        <li>None found.</li>
-    {% endfor %}
-</ul>
+        <h3>Recipes over 45 minutes (raw SQL)</h3>
+        <ul class="list-group">
+            {% for recipe in sql_recipes %}
+                <li class="list-group-item">{{ recipe.title|title }}, {{ recipe.prep_minutes }} minutes</li>
+            {% empty %}
+                <li class="list-group-item">None found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
 {% endblock %}

@@ -5,19 +5,21 @@
 {% block content %}
 <h1>{{ category.name }}</h1>
 {% if category.description %}
-    <p>{{ category.description }}</p>
+    <p class="lead">{{ category.description }}</p>
 {% endif %}
 
-<ul>
+<div class="list-group mb-3">
     {% for recipe in recipes %}
-        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a> by {{ recipe.cook }}</li>
+        <a href="{% url 'recipes:recipe_detail' recipe.id %}" class="list-group-item list-group-item-action">
+            {{ recipe.title|title }} <span class="text-muted">by {{ recipe.cook }}</span>
+        </a>
     {% empty %}
-        <li>No recipes in this category yet.</li>
+        <div class="list-group-item">No recipes in this category yet.</div>
     {% endfor %}
-</ul>
+</div>
 
 {% if user.is_authenticated %}
-    <p><a href="{% url 'recipes:category_edit' category.id %}">Edit this category</a></p>
+    <a href="{% url 'recipes:category_edit' category.id %}" class="btn btn-outline-primary btn-sm">Edit this category</a>
 {% endif %}
-<p><a href="{% url 'recipes:category_list' %}">All categories</a></p>
+<a href="{% url 'recipes:category_list' %}" class="btn btn-link btn-sm">All categories</a>
 {% endblock %}
