@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Contact us - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>Contact us</h1>
+<p>Send us a message about a recipe or the website.</p>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    {# errors that don't belong to one field #}
+    {{ form.non_field_errors }}
+
+    {# every field is written out one by one, so I can see how a form is put together #}
+    <p>
+        {{ form.name.label_tag }}<br>
+        {{ form.name }}
+        {{ form.name.errors }}
+    </p>
+
+    <p>
+        {{ form.email.label_tag }}<br>
+        {{ form.email }}<br>
+        <small>{{ form.email.help_text }}</small>
+        {{ form.email.errors }}
+    </p>
+
+    <p>
+        {{ form.subject.label_tag }}<br>
+        {{ form.subject }}
+        {{ form.subject.errors }}
+    </p>
+
+    <p>
+        {{ form.message.label_tag }}<br>
+        {{ form.message }}<br>
+        <small>{{ form.message.help_text }}</small>
+        {{ form.message.errors }}
+    </p>
+
+    <p>
+        {{ form.wants_reply }} {{ form.wants_reply.label_tag }}
+        {{ form.wants_reply.errors }}
+    </p>
+
+    <button type="submit">Send message</button>
+</form>
+{% endblock %}

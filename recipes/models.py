@@ -69,3 +69,19 @@ class Recipe(models.Model):
         # the address of this recipe's page
         # CreateView and UpdateView use this to know where to go after saving
         return reverse("recipes:recipe_detail", args=[self.id])
+
+
+class ContactMessage(models.Model):
+    # one message sent from the contact page
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    subject = models.CharField(max_length=150)
+    message = models.TextField()
+    sent_on = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        # newest messages first
+        ordering = ["-sent_on"]
+
+    def __str__(self):
+        return self.subject + " from " + self.name

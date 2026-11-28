@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Recipe
+from .models import Category, Recipe, ContactMessage
 
 
 class CategoryAdmin(admin.ModelAdmin):
@@ -17,5 +17,11 @@ class RecipeAdmin(admin.ModelAdmin):
     search_fields = ["title", "cook", "ingredients"]
 
 
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ["subject", "name", "email", "sent_on"]
+    search_fields = ["name", "email", "message"]
+
+
 admin.site.register(Category, CategoryAdmin)
 admin.site.register(Recipe, RecipeAdmin)
+admin.site.register(ContactMessage, ContactMessageAdmin)

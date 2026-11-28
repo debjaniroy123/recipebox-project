@@ -8,7 +8,8 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-from .models import Recipe, Category
+from .models import Recipe, Category, ContactMessage
+from .forms import ContactForm
 
 
 # my own small mixin. A mixin is a class that adds one extra thing to other classes.
@@ -216,6 +217,32 @@ def suggest_recipe(request):
         title = request.POST.get("title", "")
         return render(request, "recipes/suggest_thanks.html", {"title": title})
     return render(request, "recipes/suggest_recipe.html")
+
+
+def contact(request):
+    if request.method == "POST":
+        # the form was sent: fill the form with what the user typed
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            # cleaned_data has the checked values
+            ContactMessage.objects.create(
+                name=form.cleaned_data["name"],
+                email=form.cleaned_data["email"],
+                subject=form.cleaned_data["subject"],
+                message=form.cleaned_data["message"],
+            )
+            # redirect after saving, so refreshing the page doesn't send it twice
+            return redirect("recipes:contact_thanks")
+        # if it's not valid, we fall through and show the form again with the errors
+    else:
+        # first visit (GET): an empty form
+        form = ContactForm()
+
+    return render(request, "recipes/contact.html", {"form": form})
+
+
+def contact_thanks(request):
+    return render(request, "recipes/contact_thanks.html")
 
 
 def old_recipe_list(request):

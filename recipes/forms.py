@@ -1,0 +1,59 @@
+from django import forms
+
+# the choices for the subject drop-down: (value saved, text shown)
+SUBJECT_CHOICES = [
+    ("Question about a recipe", "A question about a recipe"),
+    ("Suggestion", "A suggestion for the website"),
+    ("Website problem", "A problem with the website"),
+    ("Other", "Something else"),
+]
+
+
+class ContactForm(forms.Form):
+    # a normal Form, not a ModelForm, so every field is written out by hand
+
+    # CharField: one line of text. max_length is checked when the form is sent
+    name = forms.CharField(label="Your name", max_length=100)
+
+    # EmailField checks that it looks like an email address
+    email = forms.EmailField(
+        label="Your email",
+        help_text="We only use it to reply to you.",
+    )
+
+    # ChoiceField shows a drop-down list
+    subject = forms.ChoiceField(choices=SUBJECT_CHOICES)
+
+    # the same CharField, but with a Textarea widget so it is a big box
+    message = forms.CharField(
+        widget=forms.Textarea(attrs={"rows": 5, "cols": 40}),
+        max_length=2000,
+        help_text="Please write at least 3 words.",
+    )
+
+    # BooleanField is a checkbox. required=False, or it would have to be ticked
+    # label_suffix changes the ":" after the label, here it becomes "?"
+    wants_reply = forms.BooleanField(
+        label="Do you want a reply",
+        label_suffix="?",
+        required=False,
+        initial=True,
+    )
+
+    def __init__(self, *args, **kwargs):
+        # first let Django build the form as normal
+        super().__init__(*args, **kwargs)
+        # then change a few things: grey example text inside the boxes
+        self.fields["name"].widget.attrs["placeholder"] = "e.g. Rahim Ahmed"
+        self.fields["email"].widget.attrs["placeholder"] = "you@example.com"
+        # and the subject that is picked when the page opens
+        self.fields["subject"].initial = "Question about a recipe"
+
+    def clean_message(self):
+        # Django runs clean_<field name>() by itself, after the normal checks
+        message = self.cleaned_data["message"]
+        words = message.split()
+        if len(words) < 3:
+            raise forms.ValidationError("Your message is too short. Please write at least 3 words.")
+        # whatever I return here is what ends up in cleaned_data
+        return message
