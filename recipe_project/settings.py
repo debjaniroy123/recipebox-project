@@ -23,9 +23,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-fb!dg(_+bh$!x%8zv1cmu%gg6b&4-^%)c)8c%d)c(ntwng*e0'
 
 # SECURITY WARNING: don't run with debug turned on in production!
+# DEBUG = True shows detailed error pages while I'm building the site.
+# On a real server it must be False, so visitors never see my code in an error page.
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# The web addresses this site is allowed to answer to.
+# 127.0.0.1 and localhost are my own computer. The online address gets added when I deploy.
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -107,7 +111,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+# Bangladesh time, so dates and times show correctly for us
+TIME_ZONE = 'Asia/Dhaka'
 
 USE_I18N = True
 
@@ -117,7 +122,16 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
+# the address the files are served from, for example /static/css/style.css
 STATIC_URL = 'static/'
+
+# my own static folder at the top of the project
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+# collectstatic copies every static file into this one folder (used on the real server)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

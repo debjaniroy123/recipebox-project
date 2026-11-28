@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- a simple cooking pot -->
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#b5541c"/>
+  <rect x="14" y="26" width="36" height="22" rx="4" fill="#fffaf3"/>
+  <rect x="10" y="22" width="44" height="6" rx="3" fill="#f6dcc4"/>
+  <rect x="29" y="15" width="6" height="7" rx="2" fill="#f6dcc4"/>
+</svg>
