@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ recipes|length }} recipe{{ recipes|length|pluralize }} found.</p>
+
+{# a for loop with empty: the empty part shows when the list has nothing in it #}
+<ul>
+    {% for recipe in recipes %}
+        <li>
+            <a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>
+            by {{ recipe.cook }}
+            {% if recipe.is_new %}<strong>(new)</strong>{% endif %}
+            <br>
+            {{ recipe.description|default:"No description yet."|truncatewords:12 }}
+        </li>
+    {% empty %}
+        <li>There are no recipes here.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

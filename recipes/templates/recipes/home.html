@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to Recipe Box</h1>
+<p>We have {{ total }} recipes right now. Have a look around.</p>
+
+<form action="{% url 'recipes:search' %}" method="get">
+    <input type="text" name="q" placeholder="Search recipes">
+    <button type="submit">Search</button>
+</form>
+
+<h3>Latest recipes</h3>
+<ul>
+    {% for recipe in latest_recipes %}
+        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a> ({{ recipe.published|date:"Y" }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.title|title }} - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>{{ recipe.title|title }}</h1>
+<p>Cook: {{ recipe.cook|upper }}</p>
+<p>Published: {{ recipe.published|date:"F j, Y" }}</p>
+<p>Time: {{ recipe.prep_minutes }} minutes (about {{ recipe.prep_minutes|add:"-10" }} if the onions are already cut)</p>
+<p>Cost: Tk {{ recipe.cost|floatformat:2 }}</p>
+
+{% if recipe.tags %}
+    <p>Tags: {{ recipe.tags|join:", " }} (first tag: {{ recipe.tags|first }})</p>
+{% else %}
+    <p>No tags yet.</p>
+{% endif %}
+
+<p>{{ recipe.description|default:"No description yet." }}</p>
+
+<p><a href="{% url 'recipes:recipe_json' recipe.id %}">See this recipe as JSON</a></p>
+<p><a href="{% url 'recipes:recipe_list' %}">Back to all recipes</a></p>
+{% endblock %}

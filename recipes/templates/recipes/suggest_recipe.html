@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Suggest a recipe - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>Suggest a recipe</h1>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Name of the dish">
+    <button type="submit">Send</button>
+</form>
+{% endblock %}
