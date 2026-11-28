@@ -14,6 +14,8 @@ urlpatterns = [
     path("recipes/suggest/", views.suggest_recipe, name="suggest_recipe"),
     path("recipes/<int:recipe_id>/", views.recipe_detail, name="recipe_detail"),
     path("recipes/<int:recipe_id>/json/", views.recipe_json, name="recipe_json"),
+    path("categories/", views.category_list, name="category_list"),
+    path("categories/<int:category_id>/", views.category_detail, name="category_detail"),
     # an old address that now sends people to the recipe list
     path("all-recipes/", views.old_recipe_list, name="old_recipe_list"),
 ]

@@ -1,83 +1,26 @@
 import datetime
 
-from django.http import Http404, JsonResponse
-from django.shortcuts import render, redirect
+from django.http import JsonResponse
+from django.shortcuts import render, redirect, get_object_or_404
+from django.utils import timezone
+from django.db.models import Q
 
-# There is no database yet, so the recipes are kept in a normal Python list for now.
-# Each recipe is a dictionary. This gets replaced by a real model later.
-RECIPES = [
-    {
-        "id": 1,
-        "title": "chicken biryani",
-        "cook": "Ayesha Rahman",
-        "published": datetime.date(2023, 4, 21),
-        "prep_minutes": 90,
-        "cost": 950.5,
-        "is_new": False,
-        "tags": ["rice", "chicken", "eid"],
-        "description": "Rice and chicken cooked in layers with spices, fried onions and a little ghee. "
-                       "It takes time, but it is the best dish for a family dinner.",
-    },
-    {
-        "id": 2,
-        "title": "masoor dal",
-        "cook": "Tanvir Hasan",
-        "published": datetime.date(2024, 3, 12),
-        "prep_minutes": 35,
-        "cost": 120,
-        "is_new": True,
-        "tags": ["lentils", "everyday", "vegetarian"],
-        "description": "Red lentils boiled soft and finished with garlic and cumin fried in oil.",
-    },
-    {
-        "id": 3,
-        "title": "vegetable khichuri",
-        "cook": "Ayesha Rahman",
-        "published": datetime.date(2022, 7, 30),
-        "prep_minutes": 45,
-        "cost": 260.75,
-        "is_new": False,
-        "tags": ["rice", "rainy day"],
-        "description": "",
-    },
-    {
-        "id": 4,
-        "title": "beef bhuna",
-        "cook": "Karim Uddin",
-        "published": datetime.date(2021, 8, 6),
-        "prep_minutes": 120,
-        "cost": 1400,
-        "is_new": False,
-        "tags": [],
-        "description": "Beef cooked slowly with onion, ginger and garlic until the sauce is thick and dark.",
-    },
-    {
-        "id": 5,
-        "title": "mango lassi",
-        "cook": "Nusrat Jahan",
-        "published": datetime.date(2024, 1, 20),
-        "prep_minutes": 10,
-        "cost": 150,
-        "is_new": True,
-        "tags": ["drink", "summer"],
-        "description": "Ripe mango blended with yogurt, a little sugar and ice.",
-    },
-]
-
-
-def find_recipe(recipe_id):
-    # go through the list and return the recipe with this id, or None
-    for recipe in RECIPES:
-        if recipe["id"] == recipe_id:
-            return recipe
-    return None
+from .models import Recipe, Category
 
 
 def home(request):
-    # the last two recipes in the list are shown on the home page
+    # the 3 recipes added most recently
+    latest_recipes = Recipe.objects.order_by("-added_on")[:3]
+
+    # a normal list of category names, used with the join filter in the template
+    category_names = []
+    for category in Category.objects.all():
+        category_names.append(category.name)
+
     context = {
-        "latest_recipes": RECIPES[-2:],
-        "total": len(RECIPES),
+        "latest_recipes": latest_recipes,
+        "total": Recipe.objects.count(),
+        "category_names": category_names,
     }
     return render(request, "recipes/home.html", context)
 
@@ -90,13 +33,12 @@ def recipe_list(request, only_new=False):
     # only_new comes from urls.py (the extra dictionary in path())
     if only_new:
         title = "New recipes"
-        recipes = []
-        for recipe in RECIPES:
-            if recipe["is_new"]:
-                recipes.append(recipe)
+        # "new" means added in the last 30 days
+        month_ago = timezone.now() - datetime.timedelta(days=30)
+        recipes = Recipe.objects.filter(added_on__gte=month_ago)
     else:
         title = "All recipes"
-        recipes = RECIPES
+        recipes = Recipe.objects.all()
 
     context = {
         "title": title,
@@ -106,19 +48,30 @@ def recipe_list(request, only_new=False):
 
 
 def recipe_detail(request, recipe_id):
-    # recipe_id comes from the url, for example /recipes/3/ gives recipe_id = 3
-    recipe = find_recipe(recipe_id)
-    if recipe is None:
-        raise Http404("Recipe not found")
+    # get_object_or_404 shows the "Page not found" page if there is no recipe with this id
+    recipe = get_object_or_404(Recipe, id=recipe_id)
     return render(request, "recipes/recipe_detail.html", {"recipe": recipe})
 
 
 def recipe_json(request, recipe_id):
-    recipe = find_recipe(recipe_id)
-    if recipe is None:
+    try:
+        recipe = Recipe.objects.get(id=recipe_id)
+    except Recipe.DoesNotExist:
         return JsonResponse({"error": "Recipe not found"}, status=404)
-    # JsonResponse can turn dates into text by itself
-    return JsonResponse(recipe)
+
+    # JsonResponse needs a dictionary, so I copy the fields into one
+    data = {
+        "id": recipe.id,
+        "title": recipe.title,
+        "cook": recipe.cook,
+        "ingredients": recipe.ingredients,
+        "published_date": recipe.published_date,
+        "prep_minutes": recipe.prep_minutes,
+        "cost": recipe.cost,
+        "is_vegetarian": recipe.is_vegetarian,
+        "category": recipe.category.name,
+    }
+    return JsonResponse(data)
 
 
 def search(request):
@@ -126,15 +79,30 @@ def search(request):
     query = request.GET.get("q", "")
     results = []
     if query != "":
-        for recipe in RECIPES:
-            if query.lower() in recipe["title"].lower() or query.lower() in recipe["cook"].lower():
-                results.append(recipe)
+        # Q lets me say "title contains the word OR cook contains the word"
+        results = Recipe.objects.filter(Q(title__icontains=query) | Q(cook__icontains=query))
 
     context = {
         "query": query,
         "results": results,
     }
     return render(request, "recipes/search.html", context)
+
+
+def category_list(request):
+    categories = Category.objects.all()
+    return render(request, "recipes/category_list.html", {"categories": categories})
+
+
+def category_detail(request, category_id):
+    category = get_object_or_404(Category, id=category_id)
+    # all the recipes in this category (from related_name="recipes" in models.py)
+    recipes = category.recipes.all()
+    context = {
+        "category": category,
+        "recipes": recipes,
+    }
+    return render(request, "recipes/category_detail.html", context)
 
 
 def suggest_recipe(request):

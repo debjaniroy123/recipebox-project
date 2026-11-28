@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+{% if category.description %}
+    <p>{{ category.description }}</p>
+{% endif %}
+
+<ul>
+    {% for recipe in recipes %}
+        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a> by {{ recipe.cook }}</li>
+    {% empty %}
+        <li>No recipes in this category yet.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'recipes:category_list' %}">All categories</a></p>
+{% endblock %}

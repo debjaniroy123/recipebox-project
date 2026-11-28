@@ -1,3 +1,21 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Category, Recipe
+
+
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ["name", "description"]
+    search_fields = ["name"]
+
+
+class RecipeAdmin(admin.ModelAdmin):
+    # the columns shown in the list of recipes
+    list_display = ["title", "cook", "category", "cost", "is_vegetarian", "published_date"]
+    # the filter box on the right side
+    list_filter = ["category", "is_vegetarian", "published_date"]
+    # the search box at the top
+    search_fields = ["title", "cook", "ingredients"]
+
+
+admin.site.register(Category, CategoryAdmin)
+admin.site.register(Recipe, RecipeAdmin)

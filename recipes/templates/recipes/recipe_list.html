@@ -12,7 +12,8 @@
         <li>
             <a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>
             by {{ recipe.cook }}
-            {% if recipe.is_new %}<strong>(new)</strong>{% endif %}
+            in <a href="{% url 'recipes:category_detail' recipe.category.id %}">{{ recipe.category.name }}</a>
+            {% if recipe.is_vegetarian %}<strong>(vegetarian)</strong>{% endif %}
             <br>
             {{ recipe.description|default:"No description yet."|truncatewords:12 }}
         </li>

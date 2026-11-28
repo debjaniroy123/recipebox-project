@@ -2,7 +2,11 @@
 
 {% block content %}
 <h1>Welcome to Recipe Box</h1>
-<p>We have {{ total }} recipes right now. Have a look around.</p>
+<p>We have {{ total }} recipe{{ total|pluralize }} right now. Have a look around.</p>
+
+{% if category_names %}
+    <p>Categories: {{ category_names|join:", " }}</p>
+{% endif %}
 
 <form action="{% url 'recipes:search' %}" method="get">
     <input type="text" name="q" placeholder="Search recipes">
@@ -12,7 +16,9 @@
 <h3>Latest recipes</h3>
 <ul>
     {% for recipe in latest_recipes %}
-        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a> ({{ recipe.published|date:"Y" }})</li>
+        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a> ({{ recipe.published_date|date:"Y" }})</li>
+    {% empty %}
+        <li>No recipes yet. Add some in the admin panel.</li>
     {% endfor %}
 </ul>
 {% endblock %}

@@ -5,17 +5,26 @@
 {% block content %}
 <h1>{{ recipe.title|title }}</h1>
 <p>Cook: {{ recipe.cook|upper }}</p>
-<p>Published: {{ recipe.published|date:"F j, Y" }}</p>
-<p>Time: {{ recipe.prep_minutes }} minutes (about {{ recipe.prep_minutes|add:"-10" }} if the onions are already cut)</p>
+<p>Category: <a href="{% url 'recipes:category_detail' recipe.category.id %}">{{ recipe.category.name }}</a></p>
+<p>Published: {{ recipe.published_date|date:"F j, Y" }}</p>
+<p>Time: {{ recipe.prep_minutes }} minutes</p>
 <p>Cost: Tk {{ recipe.cost|floatformat:2 }}</p>
 
-{% if recipe.tags %}
-    <p>Tags: {{ recipe.tags|join:", " }} (first tag: {{ recipe.tags|first }})</p>
+{% if recipe.is_vegetarian %}
+    <p>This recipe is vegetarian.</p>
 {% else %}
-    <p>No tags yet.</p>
+    <p>This recipe has meat or fish.</p>
 {% endif %}
 
-<p>{{ recipe.description|default:"No description yet." }}</p>
+<p>{{ recipe.description|default:"No description yet."|linebreaksbr }}</p>
+
+<h3>Ingredients</h3>
+<p>{{ recipe.ingredients|linebreaksbr }}</p>
+
+<h3>How to make it</h3>
+<p>{{ recipe.instructions|linebreaksbr }}</p>
+
+<p><small>Added on {{ recipe.added_on|date:"j M Y, g:i a" }}</small></p>
 
 <p><a href="{% url 'recipes:recipe_json' recipe.id %}">See this recipe as JSON</a></p>
 <p><a href="{% url 'recipes:recipe_list' %}">Back to all recipes</a></p>
