@@ -1,6 +1,10 @@
+import datetime
+
 from django import forms
 
 from .models import Recipe, Category
+from .fields import MinutesField
+from .widgets import DatePickerInput
 
 # the choices for the subject drop-down: (value saved, text shown)
 SUBJECT_CHOICES = [
@@ -66,6 +70,9 @@ class ContactForm(forms.Form):
 
 
 class RecipeForm(forms.ModelForm):
+    # my own field from fields.py replaces the normal one for prep_minutes
+    prep_minutes = MinutesField(label="Time", help_text="How long it takes, like 45, 45m, 1h or 1h 30m.")
+
     class Meta:
         model = Recipe
         # the fields shown in the form, in this order
@@ -76,9 +83,27 @@ class RecipeForm(forms.ModelForm):
             "is_vegetarian": "Vegetarian (no meat or fish)",
         }
         help_texts = {
-            "published_date": "Write it like 2024-03-12 (year-month-day).",
             "cost": "About how much the ingredients cost, in Taka.",
         }
+        # widgets decide how each field looks in the html
+        widgets = {
+            # built-in widgets with my own settings (attrs become html attributes)
+            "title": forms.TextInput(attrs={"size": 40}),
+            "description": forms.Textarea(attrs={"rows": 4, "cols": 40}),
+            "ingredients": forms.Textarea(attrs={"rows": 6, "cols": 40}),
+            "instructions": forms.Textarea(attrs={"rows": 8, "cols": 40}),
+            "cost": forms.NumberInput(attrs={"min": 0, "step": "0.01"}),
+            # my own widget from widgets.py, with its two options
+            "published_date": DatePickerInput(min_date="2000-01-01", max_date="today"),
+        }
+
+    def clean_published_date(self):
+        # the max option only stops the calendar, someone could still type a date by hand,
+        # so check it here as well
+        published_date = self.cleaned_data["published_date"]
+        if published_date > datetime.date.today():
+            raise forms.ValidationError("The date can't be in the future.")
+        return published_date
 
 
 class CategoryForm(forms.ModelForm):
@@ -95,4 +120,7 @@ class RecipeQuickEditForm(forms.ModelForm):
         fields = ["cost", "is_vegetarian"]
         labels = {
             "is_vegetarian": "Vegetarian (no meat or fish)",
+        }
+        widgets = {
+            "cost": forms.NumberInput(attrs={"min": 0, "step": "0.01"}),
         }
