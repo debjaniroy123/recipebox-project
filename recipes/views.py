@@ -89,6 +89,58 @@ def search(request):
     return render(request, "recipes/search.html", context)
 
 
+def vegetarian_recipes(request):
+    # uses my custom manager from models.py
+    recipes = Recipe.vegetarian.all()
+    context = {
+        "title": "Vegetarian recipes",
+        "recipes": recipes,
+    }
+    return render(request, "recipes/recipe_list.html", context)
+
+
+def recipe_stats(request):
+    # count
+    total = Recipe.objects.count()
+    vegetarian_count = Recipe.vegetarian.count()
+
+    # filter and exclude
+    meat_count = Recipe.objects.filter(is_vegetarian=False).count()
+    slow_recipes = Recipe.objects.exclude(prep_minutes__lt=60)
+
+    # order_by, the minus sign means biggest first
+    expensive_recipes = Recipe.objects.order_by("-cost")[:3]
+    oldest_recipe = Recipe.objects.order_by("published_date").first()
+
+    # the second custom manager
+    quick_recipes = Recipe.quick.order_by("prep_minutes")
+
+    # number of recipes in each category, using the relationship
+    category_counts = []
+    for category in Category.objects.all():
+        category_counts.append({"name": category.name, "count": category.recipes.count()})
+
+    # a raw SQL query. raw() still gives back Recipe objects.
+    # the %s is filled in by Django from the list, never put the number straight into the text
+    sql_recipes = Recipe.objects.raw(
+        "SELECT * FROM recipes_recipe WHERE prep_minutes > %s ORDER BY prep_minutes DESC",
+        [45],
+    )
+
+    context = {
+        "total": total,
+        "vegetarian_count": vegetarian_count,
+        "meat_count": meat_count,
+        "slow_recipes": slow_recipes,
+        "expensive_recipes": expensive_recipes,
+        "oldest_recipe": oldest_recipe,
+        "quick_recipes": quick_recipes,
+        "category_counts": category_counts,
+        "sql_recipes": sql_recipes,
+    }
+    return render(request, "recipes/recipe_stats.html", context)
+
+
 def category_list(request):
     categories = Category.objects.all()
     return render(request, "recipes/category_list.html", {"categories": categories})

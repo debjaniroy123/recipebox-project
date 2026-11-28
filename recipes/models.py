@@ -1,6 +1,21 @@
 from django.db import models
 
 
+# a manager is the "objects" part in Recipe.objects.all()
+# these two give me extra ready-made lists of recipes
+
+class VegetarianManager(models.Manager):
+    # only the recipes without meat or fish
+    def get_queryset(self):
+        return super().get_queryset().filter(is_vegetarian=True)
+
+
+class QuickManager(models.Manager):
+    # recipes that take 30 minutes or less
+    def get_queryset(self):
+        return super().get_queryset().filter(prep_minutes__lte=30)
+
+
 class Category(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
@@ -36,6 +51,12 @@ class Recipe(models.Model):
     # relationship: every recipe belongs to one category, a category can have many recipes
     # related_name lets me write category.recipes.all() to get the recipes of a category
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="recipes")
+
+    # the normal manager has to be written first, so it stays the default one
+    objects = models.Manager()
+    # my own managers: Recipe.vegetarian.all() and Recipe.quick.all()
+    vegetarian = VegetarianManager()
+    quick = QuickManager()
 
     class Meta:
         ordering = ["title"]

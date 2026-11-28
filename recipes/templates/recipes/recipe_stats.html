@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Recipe stats - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>Recipe stats</h1>
+
+<h3>Counting</h3>
+<ul>
+    <li>Recipes in total: {{ total }}</li>
+    <li>Vegetarian: {{ vegetarian_count }}</li>
+    <li>With meat or fish: {{ meat_count }}</li>
+</ul>
+
+<h3>Recipes in each category</h3>
+<ul>
+    {% for item in category_counts %}
+        <li>{{ item.name }}: {{ item.count }}</li>
+    {% empty %}
+        <li>No categories yet.</li>
+    {% endfor %}
+</ul>
+
+<h3>Most expensive recipes</h3>
+<ol>
+    {% for recipe in expensive_recipes %}
+        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>, Tk {{ recipe.cost|floatformat:2 }}</li>
+    {% empty %}
+        <li>No recipes yet.</li>
+    {% endfor %}
+</ol>
+
+<h3>Oldest recipe</h3>
+{% if oldest_recipe %}
+    <p><a href="{% url 'recipes:recipe_detail' oldest_recipe.id %}">{{ oldest_recipe.title|title }}</a>, published in {{ oldest_recipe.published_date|date:"Y" }}</p>
+{% else %}
+    <p>No recipes yet.</p>
+{% endif %}
+
+<h3>Quick recipes (30 minutes or less)</h3>
+<ul>
+    {% for recipe in quick_recipes %}
+        <li><a href="{% url 'recipes:recipe_detail' recipe.id %}">{{ recipe.title|title }}</a>, {{ recipe.prep_minutes }} minutes</li>
+    {% empty %}
+        <li>No quick recipes.</li>
+    {% endfor %}
+</ul>
+
+<h3>Slow recipes (1 hour or more)</h3>
+<ul>
+    {% for recipe in slow_recipes %}
+        <li>{{ recipe.title|title }}, {{ recipe.prep_minutes }} minutes</li>
+    {% empty %}
+        <li>No slow recipes.</li>
+    {% endfor %}
+</ul>
+
+<h3>Recipes over 45 minutes (raw SQL)</h3>
+<ul>
+    {% for recipe in sql_recipes %}
+        <li>{{ recipe.title|title }}, {{ recipe.prep_minutes }} minutes</li>
+    {% empty %}
+        <li>None found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
