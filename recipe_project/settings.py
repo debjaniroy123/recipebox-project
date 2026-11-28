@@ -136,4 +136,8 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
+# where LoginRequiredMixin sends people who are not logged in.
+# there is no login page of my own yet (that comes in Unit 06), so for now I use the admin login
+LOGIN_URL = '/admin/login/'
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

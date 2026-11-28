@@ -4,8 +4,26 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 from django.db.models import Q
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .models import Recipe, Category
+
+
+# my own small mixin. A mixin is a class that adds one extra thing to other classes.
+# this one puts page_title into the template context, so every page can show a heading
+class PageTitleMixin:
+    page_title = ""
+
+    def get_page_title(self):
+        return self.page_title
+
+    def get_context_data(self, **kwargs):
+        # first get the normal context from the view, then add my value to it
+        context = super().get_context_data(**kwargs)
+        context["page_title"] = self.get_page_title()
+        return context
 
 
 def home(request):
@@ -29,29 +47,64 @@ def about(request):
     return render(request, "recipes/about.html")
 
 
-def recipe_list(request, only_new=False):
-    # only_new comes from urls.py (the extra dictionary in path())
-    if only_new:
-        title = "New recipes"
-        # "new" means added in the last 30 days
-        month_ago = timezone.now() - datetime.timedelta(days=30)
-        recipes = Recipe.objects.filter(added_on__gte=month_ago)
-    else:
-        title = "All recipes"
-        recipes = Recipe.objects.all()
+# ---------- class based views for the recipes ----------
 
-    context = {
-        "title": title,
-        "recipes": recipes,
-    }
-    return render(request, "recipes/recipe_list.html", context)
+class RecipeListView(PageTitleMixin, ListView):
+    model = Recipe
+    template_name = "recipes/recipe_list.html"
+    # the name of the list in the template (otherwise it would be object_list)
+    context_object_name = "recipes"
+    page_title = "All recipes"
+
+    def get_queryset(self):
+        # only_new comes from urls.py, the same as before. In a class it is in self.kwargs
+        if self.kwargs.get("only_new"):
+            month_ago = timezone.now() - datetime.timedelta(days=30)
+            return Recipe.objects.filter(added_on__gte=month_ago)
+        return Recipe.objects.all()
+
+    def get_page_title(self):
+        if self.kwargs.get("only_new"):
+            return "New recipes"
+        return self.page_title
 
 
-def recipe_detail(request, recipe_id):
-    # get_object_or_404 shows the "Page not found" page if there is no recipe with this id
-    recipe = get_object_or_404(Recipe, id=recipe_id)
-    return render(request, "recipes/recipe_detail.html", {"recipe": recipe})
+class RecipeDetailView(DetailView):
+    model = Recipe
+    template_name = "recipes/recipe_detail.html"
+    context_object_name = "recipe"
+    # my url uses <int:recipe_id>, the default name would be pk
+    pk_url_kwarg = "recipe_id"
 
+
+# LoginRequiredMixin has to be first. If nobody is logged in it sends them to LOGIN_URL.
+class RecipeCreateView(LoginRequiredMixin, PageTitleMixin, CreateView):
+    model = Recipe
+    # no forms.py yet, so the view makes the form from this list of fields
+    fields = ["title", "cook", "description", "ingredients", "instructions", "published_date", "prep_minutes", "cost", "is_vegetarian", "category"]
+    template_name = "recipes/recipe_form.html"
+    page_title = "Add a recipe"
+    # after saving it goes to recipe.get_absolute_url()
+
+
+class RecipeUpdateView(LoginRequiredMixin, PageTitleMixin, UpdateView):
+    model = Recipe
+    fields = ["title", "cook", "description", "ingredients", "instructions", "published_date", "prep_minutes", "cost", "is_vegetarian", "category"]
+    template_name = "recipes/recipe_form.html"
+    pk_url_kwarg = "recipe_id"
+    page_title = "Edit recipe"
+
+
+class RecipeDeleteView(LoginRequiredMixin, PageTitleMixin, DeleteView):
+    model = Recipe
+    template_name = "recipes/recipe_confirm_delete.html"
+    pk_url_kwarg = "recipe_id"
+    page_title = "Delete recipe"
+    # reverse_lazy, because urls.py isn't loaded yet when this class is read
+    success_url = reverse_lazy("recipes:recipe_list")
+
+
+# ---------- function views ----------
 
 def recipe_json(request, recipe_id):
     try:
@@ -93,7 +146,7 @@ def vegetarian_recipes(request):
     # uses my custom manager from models.py
     recipes = Recipe.vegetarian.all()
     context = {
-        "title": "Vegetarian recipes",
+        "page_title": "Vegetarian recipes",
         "recipes": recipes,
     }
     return render(request, "recipes/recipe_list.html", context)

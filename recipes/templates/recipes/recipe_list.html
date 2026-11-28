@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}{{ title }} - Recipe Box{% endblock %}
+{% block title %}{{ page_title }} - Recipe Box{% endblock %}
 
 {% block content %}
-<h1>{{ title }}</h1>
+<h1>{{ page_title }}</h1>
 <p>{{ recipes|length }} recipe{{ recipes|length|pluralize }} found.</p>
+<p><a href="{% url 'recipes:recipe_add' %}">Add a new recipe</a></p>
 
 {# a for loop with empty: the empty part shows when the list has nothing in it #}
 <ul>

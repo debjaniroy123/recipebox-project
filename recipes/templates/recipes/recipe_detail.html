@@ -26,6 +26,14 @@
 
 <p><small>Added on {{ recipe.added_on|date:"j M Y, g:i a" }}</small></p>
 
+{# only logged in users see the edit and delete links #}
+{% if user.is_authenticated %}
+    <p>
+        <a href="{% url 'recipes:recipe_edit' recipe.id %}">Edit this recipe</a> |
+        <a href="{% url 'recipes:recipe_delete' recipe.id %}">Delete this recipe</a>
+    </p>
+{% endif %}
+
 <p><a href="{% url 'recipes:recipe_json' recipe.id %}">See this recipe as JSON</a></p>
 <p><a href="{% url 'recipes:recipe_list' %}">Back to all recipes</a></p>
 {% endblock %}

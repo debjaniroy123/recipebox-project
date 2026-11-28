@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 
 
 # a manager is the "objects" part in Recipe.objects.all()
@@ -63,3 +64,8 @@ class Recipe(models.Model):
 
     def __str__(self):
         return self.title + " by " + self.cook
+
+    def get_absolute_url(self):
+        # the address of this recipe's page
+        # CreateView and UpdateView use this to know where to go after saving
+        return reverse("recipes:recipe_detail", args=[self.id])

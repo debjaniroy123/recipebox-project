@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>{{ page_title }}</h1>
+<p>Are you sure you want to delete "{{ object.title|title }}"? This can't be undone.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete it</button>
+</form>
+<p><a href="{% url 'recipes:recipe_detail' object.id %}">No, go back</a></p>
+{% endblock %}
