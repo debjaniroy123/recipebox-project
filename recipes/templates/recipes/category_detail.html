@@ -16,5 +16,8 @@
     {% endfor %}
 </ul>
 
+{% if user.is_authenticated %}
+    <p><a href="{% url 'recipes:category_edit' category.id %}">Edit this category</a></p>
+{% endif %}
 <p><a href="{% url 'recipes:category_list' %}">All categories</a></p>
 {% endblock %}

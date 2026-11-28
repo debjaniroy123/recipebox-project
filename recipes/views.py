@@ -7,9 +7,10 @@ from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
 
 from .models import Recipe, Category, ContactMessage
-from .forms import ContactForm
+from .forms import ContactForm, RecipeForm, CategoryForm, RecipeQuickEditForm
 
 
 # my own small mixin. A mixin is a class that adds one extra thing to other classes.
@@ -81,8 +82,8 @@ class RecipeDetailView(DetailView):
 # LoginRequiredMixin has to be first. If nobody is logged in it sends them to LOGIN_URL.
 class RecipeCreateView(LoginRequiredMixin, PageTitleMixin, CreateView):
     model = Recipe
-    # no forms.py yet, so the view makes the form from this list of fields
-    fields = ["title", "cook", "description", "ingredients", "instructions", "published_date", "prep_minutes", "cost", "is_vegetarian", "category"]
+    # use my ModelForm from forms.py instead of a list of fields
+    form_class = RecipeForm
     template_name = "recipes/recipe_form.html"
     page_title = "Add a recipe"
     # after saving it goes to recipe.get_absolute_url()
@@ -90,7 +91,7 @@ class RecipeCreateView(LoginRequiredMixin, PageTitleMixin, CreateView):
 
 class RecipeUpdateView(LoginRequiredMixin, PageTitleMixin, UpdateView):
     model = Recipe
-    fields = ["title", "cook", "description", "ingredients", "instructions", "published_date", "prep_minutes", "cost", "is_vegetarian", "category"]
+    form_class = RecipeForm
     template_name = "recipes/recipe_form.html"
     pk_url_kwarg = "recipe_id"
     page_title = "Edit recipe"
@@ -209,6 +210,64 @@ def category_detail(request, category_id):
         "recipes": recipes,
     }
     return render(request, "recipes/category_detail.html", context)
+
+
+@login_required
+def category_add(request):
+    if request.method == "POST":
+        form = CategoryForm(request.POST)
+        if form.is_valid():
+            # a ModelForm can save itself, and gives back the new object
+            category = form.save()
+            return redirect("recipes:category_detail", category_id=category.id)
+    else:
+        form = CategoryForm()
+
+    context = {
+        "form": form,
+        "page_title": "Add a category",
+    }
+    return render(request, "recipes/category_form.html", context)
+
+
+@login_required
+def category_edit(request, category_id):
+    category = get_object_or_404(Category, id=category_id)
+    if request.method == "POST":
+        # instance=category means "change this category" instead of making a new one
+        form = CategoryForm(request.POST, instance=category)
+        if form.is_valid():
+            form.save()
+            return redirect("recipes:category_detail", category_id=category.id)
+    else:
+        # the form starts filled in with the category's current values
+        form = CategoryForm(instance=category)
+
+    context = {
+        "form": form,
+        "page_title": "Edit category",
+        "category": category,
+    }
+    return render(request, "recipes/category_form.html", context)
+
+
+@login_required
+def recipe_quick_edit(request, recipe_id):
+    # a quick page to change only the cost and the vegetarian tick
+    recipe = get_object_or_404(Recipe, id=recipe_id)
+    if request.method == "POST":
+        form = RecipeQuickEditForm(request.POST, instance=recipe)
+        if form.is_valid():
+            form.save()
+            return redirect("recipes:recipe_detail", recipe_id=recipe.id)
+    else:
+        form = RecipeQuickEditForm(instance=recipe)
+
+    context = {
+        "form": form,
+        "recipe": recipe,
+    }
+    return render(request, "recipes/recipe_quick_edit.html", context)
 
 
 def suggest_recipe(request):

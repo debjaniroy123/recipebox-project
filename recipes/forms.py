@@ -1,5 +1,7 @@
 from django import forms
 
+from .models import Recipe, Category
+
 # the choices for the subject drop-down: (value saved, text shown)
 SUBJECT_CHOICES = [
     ("Question about a recipe", "A question about a recipe"),
@@ -57,3 +59,40 @@ class ContactForm(forms.Form):
             raise forms.ValidationError("Your message is too short. Please write at least 3 words.")
         # whatever I return here is what ends up in cleaned_data
         return message
+
+
+# ---------- ModelForms ----------
+# a ModelForm makes its fields from a model, so I don't have to write them again
+
+
+class RecipeForm(forms.ModelForm):
+    class Meta:
+        model = Recipe
+        # the fields shown in the form, in this order
+        fields = ["title", "cook", "description", "ingredients", "instructions", "published_date", "prep_minutes", "cost", "is_vegetarian", "category"]
+        # change some labels and help texts without touching the model
+        labels = {
+            "published_date": "Date published",
+            "is_vegetarian": "Vegetarian (no meat or fish)",
+        }
+        help_texts = {
+            "published_date": "Write it like 2024-03-12 (year-month-day).",
+            "cost": "About how much the ingredients cost, in Taka.",
+        }
+
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ["name", "description"]
+
+
+class RecipeQuickEditForm(forms.ModelForm):
+    # a "partial" form: only two fields of the Recipe model
+    # the other fields are not in the form, so saving it doesn't change them
+    class Meta:
+        model = Recipe
+        fields = ["cost", "is_vegetarian"]
+        labels = {
+            "is_vegetarian": "Vegetarian (no meat or fish)",
+        }

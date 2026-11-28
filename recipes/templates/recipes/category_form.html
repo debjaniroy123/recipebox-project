@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>{{ page_title }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+{% if category %}
+    <p><a href="{% url 'recipes:category_detail' category.id %}">Cancel</a></p>
+{% else %}
+    <p><a href="{% url 'recipes:category_list' %}">Cancel</a></p>
+{% endif %}
+{% endblock %}

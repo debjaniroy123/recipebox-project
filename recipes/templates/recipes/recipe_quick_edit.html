@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Quick edit - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>Quick edit</h1>
+<p>Recipe: {{ recipe.title|title }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'recipes:recipe_detail' recipe.id %}">Cancel</a></p>
+{% endblock %}

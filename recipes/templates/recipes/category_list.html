@@ -4,6 +4,9 @@
 
 {% block content %}
 <h1>Categories</h1>
+{% if user.is_authenticated %}
+    <p><a href="{% url 'recipes:category_add' %}">Add a category</a></p>
+{% endif %}
 <ul>
     {% for category in categories %}
         <li>
