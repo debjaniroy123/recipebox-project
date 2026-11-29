@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Edit profile - Recipe Box{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <h1>Edit my profile</h1>
+
+        <form method="post" class="card card-body" novalidate>
+            {% csrf_token %}
+            {% include "form_fields.html" %}
+            <div>
+                <button type="submit" class="btn btn-spice">Save</button>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-link">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

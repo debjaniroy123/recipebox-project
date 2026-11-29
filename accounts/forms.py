@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 
 # the same helper the recipes forms use, so these forms look the same
 from recipes.forms import add_bootstrap_classes
+from .models import Profile
 
 
 class LoginForm(AuthenticationForm):
@@ -32,3 +33,17 @@ class SignupForm(UserCreationForm):
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("There is already an account with this email.")
         return email
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ["phone", "address", "bio"]
+        widgets = {
+            "address": forms.Textarea(attrs={"rows": 2}),
+            "bio": forms.Textarea(attrs={"rows": 4}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        add_bootstrap_classes(self)

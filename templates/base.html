@@ -59,13 +59,20 @@
 
                 <ul class="navbar-nav ms-xl-3 align-items-xl-center">
                     {% if user.is_authenticated %}
-                        <li class="nav-item"><span class="navbar-text me-2">Hello, {{ user.username }}</span></li>
-                        <li class="nav-item">
-                            {# logout has to be a POST form, a plain link doesn't work any more #}
-                            <form method="post" action="{% url 'accounts:logout' %}">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
-                            </form>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hello, {{ user.username }}</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">My profile</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:favorites' %}">My favourites</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    {# logout has to be a POST form, a plain link doesn't work any more #}
+                                    <form method="post" action="{% url 'accounts:logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">Log out</button>
+                                    </form>
+                                </li>
+                            </ul>
                         </li>
                     {% else %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>

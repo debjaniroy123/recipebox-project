@@ -13,6 +13,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 
 from .models import Recipe, Category, ContactMessage
 from .forms import ContactForm, RecipeForm, CategoryForm, RecipeQuickEditForm
+from accounts.models import Favorite
 
 
 # my own small mixin. A mixin is a class that adds one extra thing to other classes.
@@ -79,6 +80,15 @@ class RecipeDetailView(DetailView):
     context_object_name = "recipe"
     # my url uses <int:recipe_id>, the default name would be pk
     pk_url_kwarg = "recipe_id"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # did the logged in user save this recipe already? (for the remove button)
+        is_saved = False
+        if self.request.user.is_authenticated:
+            is_saved = Favorite.objects.filter(user=self.request.user, recipe=self.object).exists()
+        context["is_saved"] = is_saved
+        return context
 
 
 # LoginRequiredMixin has to be first. If nobody is logged in it sends them to LOGIN_URL.

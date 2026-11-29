@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}My favourites - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>My favourites</h1>
+
+<p class="text-muted">{{ favorites|length }} saved recipe{{ favorites|length|pluralize }}.</p>
+
+<div class="list-group">
+    {% for favorite in favorites %}
+        <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <a href="{% url 'recipes:recipe_detail' favorite.recipe.id %}">{{ favorite.recipe.title|title }}</a>
+                <span class="text-muted small">saved on {{ favorite.saved_on|date:"j M Y" }}</span>
+            </div>
+            <form method="post" action="{% url 'accounts:remove_recipe' favorite.recipe.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+            </form>
+        </div>
+    {% empty %}
+        <div class="list-group-item">You haven't saved any recipes yet. Open a recipe and press "Save to my favourites".</div>
+    {% endfor %}
+</div>
+{% endblock %}
