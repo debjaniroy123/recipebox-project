@@ -52,10 +52,26 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'recipes:about' %}">About</a></li>
                 </ul>
 
-                <form class="d-flex" action="{% url 'recipes:search' %}" method="get" role="search">
+                <form class="d-flex mb-2 mb-xl-0" action="{% url 'recipes:search' %}" method="get" role="search">
                     <input class="form-control me-2" type="search" name="q" placeholder="Search recipes" aria-label="Search">
                     <button class="btn btn-outline-light" type="submit">Search</button>
                 </form>
+
+                <ul class="navbar-nav ms-xl-3 align-items-xl-center">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><span class="navbar-text me-2">Hello, {{ user.username }}</span></li>
+                        <li class="nav-item">
+                            {# logout has to be a POST form, a plain link doesn't work any more #}
+                            <form method="post" action="{% url 'accounts:logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">Sign up</a></li>
+                    {% endif %}
+                </ul>
             </div>
         </div>
     </nav>

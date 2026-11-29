@@ -19,6 +19,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # login, logout and signup
+    path('accounts/', include('accounts.urls')),
     # everything else goes to the recipes app
     path('', include('recipes.urls')),
 ]

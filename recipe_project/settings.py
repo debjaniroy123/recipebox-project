@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # my apps
     'recipes',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -138,9 +139,13 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
-# where LoginRequiredMixin sends people who are not logged in.
-# there is no login page of my own yet (that comes in Unit 06), so for now I use the admin login
-LOGIN_URL = '/admin/login/'
+# logging in and out
+# where @login_required and LoginRequiredMixin send people who are not logged in
+LOGIN_URL = 'accounts:login'
+# where to go after logging in (if there is no ?next= in the address)
+LOGIN_REDIRECT_URL = 'recipes:home'
+# where to go after logging out
+LOGOUT_REDIRECT_URL = 'recipes:home'
 
 # Bootstrap calls the red alert "danger", Django calls it "error".
 # this makes messages.error() use the Bootstrap name, so the alert is red

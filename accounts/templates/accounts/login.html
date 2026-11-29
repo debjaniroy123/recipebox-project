@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Log in - Recipe Box{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1>Log in</h1>
+
+        <form method="post" class="card card-body" novalidate>
+            {% csrf_token %}
+            {% include "form_fields.html" %}
+            {# next is the page to go back to after logging in, e.g. /recipes/add/ #}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-spice">Log in</button>
+        </form>
+
+        <p class="mt-3">No account yet? <a href="{% url 'accounts:signup' %}">Sign up here</a>.</p>
+    </div>
+</div>
+{% endblock %}
