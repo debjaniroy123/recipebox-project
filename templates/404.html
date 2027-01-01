@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found - Recipe Box{% endblock %}
+
+{% block content %}
+{# Django uses this page by itself for "404 Not Found", but only when DEBUG is False #}
+<h1>Page not found</h1>
+<p>Sorry, there is no page at this address. Maybe the recipe was deleted, or the link has a typo.</p>
+<a href="{% url 'recipes:home' %}" class="btn btn-spice">Go to the home page</a>
+{% endblock %}

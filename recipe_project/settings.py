@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 from django.contrib.messages import constants as messages
@@ -21,17 +22,29 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
+# The three settings below are read from environment variables when they exist.
+# On my computer nothing is set, so the default (the second value) is used.
+# On a real server they would be set there, so the real secret key never goes to GitHub.
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-fb!dg(_+bh$!x%8zv1cmu%gg6b&4-^%)c)8c%d)c(ntwng*e0'
+# this default key is only for my computer. A real server would use its own one.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-fb!dg(_+bh$!x%8zv1cmu%gg6b&4-^%)c)8c%d)c(ntwng*e0',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = True shows detailed error pages while I'm building the site.
 # On a real server it must be False, so visitors never see my code in an error page.
-DEBUG = True
+# environment variables are always text, so I compare with the text 'True'
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-# The web addresses this site is allowed to answer to.
-# 127.0.0.1 and localhost are my own computer. The online address gets added when I deploy.
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+# The web addresses this site is allowed to answer to, separated by commas.
+# 127.0.0.1 and localhost are my own computer.
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS',
+    '127.0.0.1,localhost',
+).split(',')
 
 
 # Application definition
