@@ -21,6 +21,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # login, logout and signup
     path('accounts/', include('accounts.urls')),
+    # the JSON api (Django REST Framework)
+    path('api/', include('api.urls')),
     # everything else goes to the recipes app
     path('', include('recipes.urls')),
 ]

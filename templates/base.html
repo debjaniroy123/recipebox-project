@@ -50,6 +50,7 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'recipes:recipe_stats' %}">Stats</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'recipes:contact' %}">Contact</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'recipes:about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'api:recipe_list' %}">API</a></li>
                 </ul>
 
                 <form class="d-flex mb-2 mb-xl-0" action="{% url 'recipes:search' %}" method="get" role="search">

@@ -43,9 +43,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # packages I installed with pip
+    'rest_framework',
     # my apps
     'recipes',
     'accounts',
+    'api',
 ]
 
 MIDDLEWARE = [
