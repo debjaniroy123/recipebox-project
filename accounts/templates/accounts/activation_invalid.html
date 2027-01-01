@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Link not valid - Recipe Box{% endblock %}
+
+{% block content %}
+<h1>This link doesn't work</h1>
+<div class="alert alert-danger">
+    The activation link is wrong or was already used. Please sign up again or try to log in.
+</div>
+<a href="{% url 'accounts:signup' %}" class="btn btn-spice">Sign up</a>
+<a href="{% url 'accounts:login' %}" class="btn btn-link">Log in</a>
+{% endblock %}

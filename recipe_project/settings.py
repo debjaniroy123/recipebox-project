@@ -147,6 +147,22 @@ LOGIN_REDIRECT_URL = 'recipes:home'
 # where to go after logging out
 LOGOUT_REDIRECT_URL = 'recipes:home'
 
+# Email
+# while I'm developing, emails are not really sent.
+# the console backend prints them in the terminal where runserver is running
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'Recipe Box <noreply@recipebox.local>'
+
+# To send real emails with Gmail, the settings would look like this.
+# NEVER write a real password in this file and commit it, GitHub is public.
+# Gmail needs an "app password", and it should come from an environment variable.
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'smtp.gmail.com'
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
+# EMAIL_HOST_USER = 'your.address@gmail.com'
+# EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
+
 # Bootstrap calls the red alert "danger", Django calls it "error".
 # this makes messages.error() use the Bootstrap name, so the alert is red
 MESSAGE_TAGS = {

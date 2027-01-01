@@ -16,6 +16,8 @@ urlpatterns = [
     # LogoutView only works with POST (a form with a button), not with a normal link
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("signup/", views.signup, name="signup"),
+    # the link from the activation email
+    path("activate/<uidb64>/<token>/", views.activate, name="activate"),
     path("profile/", views.profile, name="profile"),
     path("profile/edit/", views.edit_profile, name="edit_profile"),
     path("favorites/", views.favorites, name="favorites"),
