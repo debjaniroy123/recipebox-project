@@ -1,0 +1,230 @@
+[
+    {
+        "model": "recipes.category",
+        "pk": 1,
+        "fields": {
+            "name": "Main Dishes",
+            "description": "Rice, curry and other food for lunch and dinner."
+        }
+    },
+    {
+        "model": "recipes.category",
+        "pk": 2,
+        "fields": {
+            "name": "Snacks and Sides",
+            "description": "Small things to eat with tea or next to a main dish."
+        }
+    },
+    {
+        "model": "recipes.category",
+        "pk": 3,
+        "fields": {
+            "name": "Desserts and Drinks",
+            "description": "Sweet things and cold drinks."
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 1,
+        "fields": {
+            "title": "Chicken Biryani",
+            "cook": "Ayesha Rahman",
+            "description": "Rice and chicken cooked in layers with spices, fried onions and a little ghee. The best dish for a family dinner.",
+            "ingredients": "1 kg chicken\n500 g basmati rice\n3 onions, sliced and fried\n1 cup yogurt\n2 tbsp ginger garlic paste\nBiryani masala\n2 tbsp ghee\nSalt",
+            "instructions": "Mix the chicken with yogurt, ginger garlic paste, masala and salt. Leave it for 30 minutes.\nBoil the rice until it is half cooked, then drain it.\nCook the chicken in a big pot until it is almost done.\nPut the rice on top of the chicken, add the fried onions and ghee.\nClose the lid and cook on very low heat for 25 minutes.",
+            "published_date": "2024-03-15",
+            "prep_minutes": 90,
+            "cost": "950.00",
+            "is_vegetarian": false,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 1
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 2,
+        "fields": {
+            "title": "Beef Bhuna",
+            "cook": "Karim Uddin",
+            "description": "Beef cooked slowly with onion, ginger and garlic until the sauce is thick and dark.",
+            "ingredients": "1 kg beef\n4 onions\n2 tbsp ginger garlic paste\n1 tsp turmeric\n2 tsp chili powder\n1 tsp garam masala\nOil and salt",
+            "instructions": "Fry the onions in oil until brown.\nAdd the spices and a little water and cook them for 5 minutes.\nAdd the beef and stir well.\nCover and cook on low heat for about 2 hours, stirring now and then.\nCook without the lid at the end until the sauce is thick.",
+            "published_date": "2023-06-28",
+            "prep_minutes": 150,
+            "cost": "1400.00",
+            "is_vegetarian": false,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 1
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 3,
+        "fields": {
+            "title": "Masoor Dal",
+            "cook": "Tanvir Hasan",
+            "description": "Red lentils boiled soft and finished with garlic and cumin fried in oil. An everyday dish.",
+            "ingredients": "1 cup red lentils\n1 onion\n4 garlic cloves\n1 tsp cumin seeds\n1/2 tsp turmeric\n2 green chilies\nSalt",
+            "instructions": "Wash the lentils and boil them with turmeric and salt for 20 minutes.\nFry the onion, garlic and cumin in oil.\nPour the hot oil into the dal and add the green chilies.",
+            "published_date": "2024-01-10",
+            "prep_minutes": 35,
+            "cost": "120.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 1
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 4,
+        "fields": {
+            "title": "Vegetable Khichuri",
+            "cook": "Ayesha Rahman",
+            "description": "Rice and lentils cooked together with vegetables. Perfect for a rainy day.",
+            "ingredients": "1 cup rice\n1/2 cup moong dal\n1 potato\n1 carrot\n1 cup cauliflower\n1 onion\nGinger, turmeric and cumin\nSalt",
+            "instructions": "Roast the moong dal in a dry pan for 3 minutes.\nFry the onion and spices, then add the vegetables.\nAdd the rice, the dal and 5 cups of water.\nCook on low heat until it is soft, about 35 minutes.",
+            "published_date": "2022-07-30",
+            "prep_minutes": 50,
+            "cost": "260.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 1
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 5,
+        "fields": {
+            "title": "Hilsa Fish Curry",
+            "cook": "Nusrat Jahan",
+            "description": "Hilsa cooked in a mustard sauce, a famous Bengali dish.",
+            "ingredients": "4 pieces of hilsa\n3 tbsp mustard paste\n4 green chilies\n1/2 tsp turmeric\n3 tbsp mustard oil\nSalt",
+            "instructions": "Rub the fish with turmeric and salt.\nMix the mustard paste with a cup of water.\nHeat the oil, add the mustard water and the chilies.\nPut in the fish and cook on low heat for 15 minutes.",
+            "published_date": "2023-09-05",
+            "prep_minutes": 40,
+            "cost": "1800.00",
+            "is_vegetarian": false,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 1
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 6,
+        "fields": {
+            "title": "Egg Curry",
+            "cook": "Tanvir Hasan",
+            "description": "Boiled eggs in an onion and tomato curry. Quick and cheap.",
+            "ingredients": "6 eggs\n2 onions\n2 tomatoes\n1 tbsp ginger garlic paste\n1 tsp chili powder\n1/2 tsp turmeric\nOil and salt",
+            "instructions": "Boil the eggs for 10 minutes and peel them.\nFry the onions, add the paste and the spices.\nAdd the tomatoes and cook until soft.\nAdd the eggs and half a cup of water and cook for 5 minutes.",
+            "published_date": "2024-05-02",
+            "prep_minutes": 30,
+            "cost": "180.00",
+            "is_vegetarian": false,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 1
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 7,
+        "fields": {
+            "title": "Aloo Bhorta",
+            "cook": "Karim Uddin",
+            "description": "Mashed potato with mustard oil, onion and green chili. Eaten with rice.",
+            "ingredients": "4 potatoes\n1 small onion\n2 green chilies\n1 tbsp mustard oil\nCoriander leaves\nSalt",
+            "instructions": "Boil the potatoes and peel them.\nMash them with a fork.\nMix in the chopped onion, chilies, coriander, mustard oil and salt.",
+            "published_date": "2023-02-14",
+            "prep_minutes": 25,
+            "cost": "60.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 2
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 8,
+        "fields": {
+            "title": "Vegetable Pakora",
+            "cook": "Nusrat Jahan",
+            "description": "Crispy fried vegetables in a gram flour batter, great with tea.",
+            "ingredients": "1 cup gram flour (besan)\n1 onion\n1 potato\nA handful of spinach\n1 tsp chili powder\nOil for frying\nSalt",
+            "instructions": "Cut the vegetables into thin pieces.\nMix the flour, spices, salt and a little water into a thick batter.\nAdd the vegetables to the batter.\nFry spoonfuls in hot oil until golden.",
+            "published_date": "2024-08-19",
+            "prep_minutes": 30,
+            "cost": "90.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 2
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 9,
+        "fields": {
+            "title": "Chicken Shingara",
+            "cook": "Ayesha Rahman",
+            "description": "Triangle pastries filled with spicy chicken and potato.",
+            "ingredients": "2 cups flour\n250 g minced chicken\n2 potatoes\n1 onion\n1 tsp garam masala\nOil\nSalt",
+            "instructions": "Make a stiff dough with flour, oil, salt and water.\nCook the chicken, potato, onion and spices for the filling.\nRoll the dough, cut it, fill it and fold it into triangles.\nFry on medium heat until brown.",
+            "published_date": "2023-11-03",
+            "prep_minutes": 75,
+            "cost": "320.00",
+            "is_vegetarian": false,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 2
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 10,
+        "fields": {
+            "title": "Mango Lassi",
+            "cook": "Nusrat Jahan",
+            "description": "Ripe mango blended with yogurt, a little sugar and ice.",
+            "ingredients": "2 ripe mangoes\n1 cup yogurt\n1/2 cup cold milk\n2 tbsp sugar\nIce",
+            "instructions": "Cut the mangoes and take out the stone.\nPut everything in a blender and blend until smooth.\nPour into glasses and serve cold.",
+            "published_date": "2024-04-25",
+            "prep_minutes": 10,
+            "cost": "150.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 3
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 11,
+        "fields": {
+            "title": "Rice Payesh",
+            "cook": "Tanvir Hasan",
+            "description": "Rice pudding cooked slowly in milk with sugar and cardamom.",
+            "ingredients": "1/4 cup small grain rice\n1 litre milk\n1/2 cup sugar\n3 cardamom pods\nA few raisins and cashews",
+            "instructions": "Wash the rice and soak it for 15 minutes.\nBoil the milk, add the rice and the cardamom.\nCook on low heat for 40 minutes, stirring often.\nAdd the sugar, raisins and cashews and cook 5 minutes more.",
+            "published_date": "2022-12-16",
+            "prep_minutes": 60,
+            "cost": "200.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 3
+        }
+    },
+    {
+        "model": "recipes.recipe",
+        "pk": 12,
+        "fields": {
+            "title": "Lemon Mint Juice",
+            "cook": "Karim Uddin",
+            "description": "A cold lemon drink with fresh mint for hot days.",
+            "ingredients": "2 lemons\nA handful of mint leaves\n3 tbsp sugar\n3 cups cold water\nA pinch of salt\nIce",
+            "instructions": "Squeeze the lemons.\nBlend the mint with the sugar and a little water.\nMix everything with the cold water, salt and ice.",
+            "published_date": "2024-06-10",
+            "prep_minutes": 10,
+            "cost": "80.00",
+            "is_vegetarian": true,
+            "added_on": "2026-11-30T06:00:00Z",
+            "category": 3
+        }
+    }
+]
