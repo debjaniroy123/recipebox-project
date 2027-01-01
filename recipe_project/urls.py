@@ -23,6 +23,8 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     # the JSON api (Django REST Framework)
     path('api/', include('api.urls')),
+    # the "Log in" link on the browsable api pages
+    path('api-auth/', include('rest_framework.urls')),
     # everything else goes to the recipes app
     path('', include('recipes.urls')),
 ]

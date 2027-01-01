@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # packages I installed with pip
     'rest_framework',
+    'rest_framework.authtoken',
+    'django_filters',
     # my apps
     'recipes',
     'accounts',
@@ -149,6 +151,23 @@ LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'recipes:home'
 # where to go after logging out
 LOGOUT_REDIRECT_URL = 'recipes:home'
+
+# Django REST Framework
+REST_FRAMEWORK = {
+    # how the api knows who you are:
+    # a token in the Authorization header, or the normal login session (for the browsable pages)
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    # anyone can read (GET), but you have to be logged in to add, change or delete
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
+    # lists come in pages of 5: /api/recipes/?page=2
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 5,
+}
 
 # Email
 # while I'm developing, emails are not really sent.
